@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BROKIM — Broderii & Aranjamente</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1714;
+      --cream: #f7f3ee;
+      --sand: #e8dfd4;
+      --rose: #c4856a;
+      --rose-dark: #a3604a;
+      --gold: #b89a6f;
+      --muted: #7a6f68;
+      --white: #ffffff;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5vw;
+      background: rgba(247,243,238,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(184,154,111,0.2);
+      transition: box-shadow 0.3s;
+    }
+    nav.scrolled { box-shadow: 0 2px 30px rgba(26,23,20,0.08); }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--rose); }
+
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute; bottom: -3px; left: 0; right: 0; height: 1px;
+      background: var(--rose);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--rose); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    .nav-toggle { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .nav-toggle span { display: block; width: 24px; height: 2px; background: var(--ink); transition: 0.3s; }
+
+    /* ── HERO ── */
+    #acasa {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding-top: 80px;
+      overflow: hidden;
+    }
+
+    .hero-text {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 6vw 4vw 6vw 8vw;
+      animation: fadeUp 0.9s ease both;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 5.5vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      color: var(--ink);
+      margin-bottom: 1.6rem;
+    }
+    .hero-title em { font-style: italic; color: var(--rose); }
+    .hero-desc {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 440px;
+      margin-bottom: 2.8rem;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--rose);
+      color: var(--white);
+      padding: 0.9rem 2.4rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.25s, transform 0.2s;
+      width: fit-content;
+    }
+    .btn-primary:hover { background: var(--rose-dark); transform: translateY(-2px); }
+
+    .hero-visual {
+      position: relative;
+      background: var(--sand);
+      overflow: hidden;
+      animation: fadeIn 1.2s ease both 0.3s;
+    }
+    .hero-pattern {
+      position: absolute; inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(196,133,106,0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(184,154,111,0.15) 0%, transparent 50%);
+    }
+    .hero-big-letter {
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 55vw;
+      font-weight: 300;
+      color: rgba(196,133,106,0.07);
+      line-height: 1;
+      right: -10%;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      user-select: none;
+    }
+    .hero-icons {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 2rem;
+    }
+    .hero-icon-row { display: flex; gap: 3rem; align-items: center; }
+    .hero-icon {
+      font-size: 4rem;
+      opacity: 0.6;
+      animation: float 4s ease-in-out infinite;
+    }
+    .hero-icon:nth-child(2) { animation-delay: 0.8s; font-size: 3rem; }
+    .hero-icon:nth-child(3) { animation-delay: 1.6s; }
+    .hero-badge {
+      position: absolute; bottom: 2.5rem; right: 2.5rem;
+      width: 100px; height: 100px;
+      border-radius: 50%;
+      background: var(--rose);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column;
+      color: white;
+      text-align: center;
+      animation: spin-slow 20s linear infinite;
+    }
+    .hero-badge-text {
+      font-size: 0.55rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      line-height: 1.6;
+    }
+
+    /* ── SECTIONS COMMON ── */
+    section { padding: 7rem 8vw; }
+    .section-tag {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+    .section-title em { font-style: italic; color: var(--rose); }
+    .section-lead {
+      font-size: 1rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 560px;
+    }
+
+    /* ── DESPRE NOI ── */
+    #despre {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: center;
+    }
+    .despre-visual {
+      position: relative;
+      height: 420px;
+    }
+    .despre-card {
+      position: absolute;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(26,23,20,0.12);
+    }
+    .despre-card-main {
+      width: 70%; height: 320px;
+      background: linear-gradient(135deg, var(--sand) 0%, var(--rose) 100%);
+      top: 0; left: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .despre-card-accent {
+      width: 50%; height: 200px;
+      background: var(--ink);
+      bottom: 0; right: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem;
+    }
+    .despre-stats {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 1.5rem; margin-top: 2.8rem;
+    }
+    .stat { border-left: 2px solid var(--gold); padding-left: 1.2rem; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 600;
+      color: var(--rose);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.3rem; font-weight: 400; }
+
+    /* ── SERVICII ── */
+    #servicii { background: var(--cream); }
+    .servicii-header { margin-bottom: 4rem; }
+    .servicii-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .serviciu-card {
+      background: var(--white);
+      border-radius: 6px;
+      padding: 2.5rem 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s, box-shadow 0.3s;
+      cursor: default;
+    }
+    .serviciu-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--gold));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+    .serviciu-card:hover { transform: translateY(-6px); box-shadow: 0 20px 50px rgba(26,23,20,0.1); }
+    .serviciu-card:hover::before { transform: scaleX(1); }
+    .serviciu-icon { font-size: 2.8rem; margin-bottom: 1.4rem; }
+    .serviciu-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 0.8rem;
+    }
+    .serviciu-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.7; font-weight: 300; }
+
+    /* ── GALERIE ── */
+    #galerie { background: var(--ink); }
+    #galerie .section-tag { color: var(--gold); }
+    #galerie .section-title { color: var(--cream); }
+    #galerie .section-title em { color: var(--rose); }
+    .galerie-header { margin-bottom: 3rem; }
+    .galerie-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 200px 200px;
+      gap: 12px;
+    }
+    .galerie-item {
+      border-radius: 4px;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      background: var(--muted);
+    }
+    .galerie-item:first-child { grid-column: span 2; grid-row: span 2; }
+    .galerie-item:nth-child(4) { grid-column: span 2; }
+    .galerie-inner {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem;
+      transition: transform 0.4s ease;
+      background: linear-gradient(135deg, #2d2926, #3d3530);
+    }
+    .galerie-item:first-child .galerie-inner { font-size: 5rem; background: linear-gradient(135deg, #3d2e28, #c4856a33); }
+    .galerie-overlay {
+      position: absolute; inset: 0;
+      background: rgba(196,133,106,0.85);
+      display: flex; align-items: center; justify-content: center;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .galerie-overlay span { color: white; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+    .galerie-item:hover .galerie-overlay { opacity: 1; }
+    .galerie-item:hover .galerie-inner { transform: scale(1.05); }
+    .galerie-note {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.82rem;
+      color: rgba(247,243,238,0.4);
+      font-style: italic;
+    }
+
+    /* ── CONTACT ── */
+    #contact {
+      background: var(--white);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .contact-info { padding-top: 0.5rem; }
+    .contact-items { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.8rem; }
+    .contact-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .contact-item-icon {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--cream);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+    .contact-item-text { padding-top: 0.1rem; }
+    .contact-item-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); }
+    .contact-item-value { font-size: 0.95rem; color: var(--ink); margin-top: 0.2rem; font-weight: 300; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      padding: 0.85rem 1rem;
+      border: 1.5px solid var(--sand);
+      border-radius: 3px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 300;
+      color: var(--ink);
+      background: var(--cream);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--rose); }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .btn-submit {
+      background: var(--ink);
+      color: var(--white);
+      border: none;
+      padding: 1rem 2.5rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.2s;
+      align-self: flex-start;
+    }
+    .btn-submit:hover { background: var(--rose); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(247,243,238,0.5);
+      text-align: center;
+      padding: 2.5rem;
+      font-size: 0.8rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+    }
+    footer strong {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--rose);
+      font-weight: 600;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes spin-slow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── MOBILE ── */
+    @media (max-width: 900px) {
+      #acasa { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .hero-text { padding: 6rem 6vw 4rem; }
+      #despre { grid-template-columns: 1fr; gap: 3rem; }
+      .despre-visual { height: 250px; }
+      .servicii-grid { grid-template-columns: 1fr; }
+      .galerie-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .galerie-item:first-child { grid-column: span 2; }
+      .galerie-item:nth-child(4) { grid-column: span 1; }
+      #contact { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--cream); padding: 1.5rem 5vw; gap: 1.4rem; border-bottom: 1px solid var(--sand); }
+      .nav-links.open { display: flex; }
+      .nav-toggle { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#acasa" class="nav-logo">BRO<span>KIM</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#acasa">Acasă</a></li>
+    <li><a href="#despre">Despre noi</a></li>
+    <li><a href="#servicii">Servicii</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-toggle" id="navToggle">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="acasa">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Broderii · Flori · Baloane</p>
+    <h1 class="hero-title">
+      Arta care<br><em>înfrumusețează</em><br>momentele tale
+    </h1>
+    <p class="hero-desc">
+      De la broderii personalizate la aranjamente florale și decoruri cu baloane — creăm experiențe vizuale unice pentru evenimentele și cadourile tale speciale.
+    </p>
+    <a href="#contact" class="btn-primary">Solicită o ofertă</a>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-pattern"></div>
+    <div class="hero-big-letter">B</div>
+    <div class="hero-icons">
+      <div class="hero-icon-row">
+        <div class="hero-icon">🌸</div>
+        <div class="hero-icon">🧵</div>
+        <div class="hero-icon">🎈</div>
+      </div>
+      <div class="hero-icon-row">
+        <div class="hero-icon">💐</div>
+        <div class="hero-icon">✂️</div>
+      </div>
+    </div>
+    <div class="hero-badge">
+      <span class="hero-badge-text">Unic ✦ Handmade ✦</span>
+    </div>
+  </div>
+</section>
+
+<!-- DESPRE NOI -->
+<section id="despre" class="reveal">
+  <div class="despre-visual">
+    <div class="despre-card despre-card-main">🌺</div>
+    <div class="despre-card despre-card-accent">🧵</div>
+  </div>
+  <div>
+    <p class="section-tag">Despre noi</p>
+    <h2 class="section-title">Pasiune transformată<br>în <em>artă</em></h2>
+    <p class="section-lead">
+      BROKIM este un atelier creativ dedicat celor care apreciază frumosul în detalii. Combinăm tradiția broderiei cu eleganța aranjamentelor florale și veselia decorurilor cu baloane pentru a crea amintiri de neuitat.
+    </p>
+    <p class="section-lead" style="margin-top:1rem;">
+      Fiecare lucrare este realizată manual, cu atenție la detalii și dragoste față de meserie. Indiferent că e vorba de un cadou personalizat, un eveniment sau o decorațiune specială — suntem aici să facem totul perfect.
+    </p>
+    <div class="despre-stats">
+      <div class="stat">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Comenzi finalizate</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Clienți mulțumiți</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Ani de experiență</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">∞</div>
+        <div class="stat-label">Idei personalizate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICII -->
+<section id="servicii">
+  <div class="servicii-header reveal">
+    <p class="section-tag">Servicii</p>
+    <h2 class="section-title">Ce <em>oferim</em></h2>
+  </div>
+  <div class="servicii-grid">
+    <div class="serviciu-card reveal">
+      <div class="serviciu-icon">🧵</div>
+      <div class="serviciu-name">Broderii Personalizate</div>
+      <p class="serviciu-desc">Tricouri, hanorace, perne, prosoape și multe altele — brodate cu numele tău, mesajul tău sau designul dorit. Perfect pentru cadouri unice și memorabile.</p>
+    </div>
+    <div class="serviciu-card reveal">
+      <div class="serviciu-icon">🌸</div>
+      <div class="serviciu-name">Aranjamente Florale</div>
+      <p class="serviciu-desc">Buchete, coșuri și aranjamente florale pentru orice ocazie: nunți, botezuri, zile de naștere, aniversări sau pur și simplu pentru a îmbucura pe cineva drag.</p>
+    </div>
+    <div class="serviciu-card reveal">
+      <div class="serviciu-icon">🎈</div>
+      <div class="serviciu-name">Decoruri cu Baloane</div>
+      <p class="serviciu-desc">Aranjamente, arce și coloane din baloane pentru evenimentele tale. Transformăm orice spațiu într-un decor festiv, colorat și plin de bucurie.</p>
+    </div>
+    <div class="serviciu-card reveal">
+      <div class="serviciu-icon">🎁</div>
+      <div class="serviciu-name">Pachete Cadou</div>
+      <p class="serviciu-desc">Combinăm broderia cu florile și balonașele pentru cadouri complete și impresionante. Ideal pentru orice ocazie specială.</p>
+    </div>
+    <div class="serviciu-card reveal">
+      <div class="serviciu-icon">💐</div>
+      <div class="serviciu-name">Decoruri Evenimente</div>
+      <p class="serviciu-desc">Decorăm complet evenimentele tale — mese, intrări, fundal foto — cu o combinație armonioasă de flori, baloane și accesorii textile brodate.</p>
+    </div>
+    <div class="serviciu-card reveal">
+      <div class="serviciu-icon">✨</div>
+      <div class="serviciu-name">Comenzi Speciale</div>
+      <p class="serviciu-desc">Ai o idee unică? Vino cu ea la noi! Acceptăm comenzi personalizate în funcție de dorințele și viziunea ta. Nimic nu e prea dificil pentru echipa noastră.</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="galerie-header reveal">
+    <p class="section-tag">Galerie</p>
+    <h2 class="section-title" style="color:var(--cream)">Lucrările <em>noastre</em></h2>
+  </div>
+  <div class="galerie-grid reveal">
+    <div class="galerie-item">
+      <div class="galerie-inner">🌸</div>
+      <div class="galerie-overlay"><span>Aranjamente Florale</span></div>
+    </div>
+    <div class="galerie-item">
+      <div class="galerie-inner">🧵</div>
+      <div class="galerie-overlay"><span>Broderii</span></div>
+    </div>
+    <div class="galerie-item">
+      <div class="galerie-inner">🎈</div>
+      <div class="galerie-overlay"><span>Baloane</span></div>
+    </div>
+    <div class="galerie-item">
+      <div class="galerie-inner">💐</div>
+      <div class="galerie-overlay"><span>Buchete</span></div>
+    </div>
+    <div class="galerie-item">
+      <div class="galerie-inner">🎁</div>
+      <div class="galerie-overlay"><span>Cadouri</span></div>
+    </div>
+  </div>
+  <p class="galerie-note">Adaugă fotografii reale cu lucrările tale pentru un impact maxim ✦</p>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-info reveal">
+    <p class="section-tag">Contact</p>
+    <h2 class="section-title">Să creăm ceva<br><em>frumos</em> împreună</h2>
+    <p class="section-lead">Scrie-ne, sună-ne sau vino direct. Suntem bucuroși să discutăm ideile tale și să creăm ceva unic special pentru tine.</p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Locație</div>
+          <div class="contact-item-value">România — adaugă adresa ta</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📞</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Telefon</div>
+          <div class="contact-item-value">+40 7XX XXX XXX</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📧</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Email</div>
+          <div class="contact-item-value">contact@brokim.ro</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📱</div>
+        <div class="contact-item-text">
+          <div class="contact-item-label">Social Media</div>
+          <div class="contact-item-value">@brokim_oficial</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form reveal">
+    <div class="form-row">
+      <div class="form-group">
+        <label>Nume</label>
+        <input type="text" placeholder="Numele tău" />
+      </div>
+      <div class="form-group">
+        <label>Telefon</label>
+        <input type="tel" placeholder="+40 7XX XXX XXX" />
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" placeholder="email@exemplu.com" />
+    </div>
+    <div class="form-group">
+      <label>Serviciu dorit</label>
+      <select>
+        <option value="">Alege un serviciu...</option>
+        <option>Broderie personalizată</option>
+        <option>Aranjament floral</option>
+        <option>Decor cu baloane</option>
+        <option>Pachet cadou</option>
+        <option>Decor eveniment</option>
+        <option>Comandă specială</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Mesaj</label>
+      <textarea placeholder="Descrie ce îți dorești... ocazia, culorile preferate, detalii speciale."></textarea>
+    </div>
+    <button class="btn-submit">Trimite mesajul</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:0.5rem;"><strong>BROKIM</strong></p>
+  <p>Broderii · Aranjamente Florale · Baloane — handmade cu dragoste 🌸</p>
+  <p style="margin-top:0.8rem; font-size:0.72rem;">© 2024 BROKIM · Toate drepturile rezervate</p>
+</footer>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  // Mobile menu
+  const toggle = document.getElementById('navToggle');
+  const links = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
